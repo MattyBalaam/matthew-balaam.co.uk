@@ -14,4 +14,5 @@ export default [
     route("music", "routes/music.route.tsx"),
     route("web-components", "routes/web-components.route.tsx"),
   ]),
+  route("Matthew-Balaam_Developer.pdf", "routes/cv/cv-pdf.route.tsx"),
 ] satisfies RouteConfig;

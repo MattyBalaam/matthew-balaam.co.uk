@@ -6,13 +6,12 @@
   "scripts": {
     "dev": "react-router dev",
     "build": "react-router build",
-    "ci:build": "pnpm build && node --experimental-strip-types ./scripts/to-pdf.ts",
     "ci:test": "concurrently 'pnpm lint' 'pnpm typecheck'",
     "lint": "pnpm oxlint --type-aware",
     "lint:fix": "pnpm oxlint --type-aware --fix",
     "start": "react-router-serve ./build/server/index.js",
-    "postinstall": "playwright install",
     "test": "pnpm build && playwright test",
+    "test:install": "playwright install",
     "test:open": "pnpm build && playwright test --ui",
     "typecheck": "react-router typegen && tsgo --noEmit",
     "typegen": "react-router typegen"
@@ -31,6 +30,7 @@
   },
   "dependencies": {
     "@mdx-js/rollup": "3.1.1",
+    "@react-pdf/renderer": "4.9.2",
     "@react-router/node": "8.5.3",
     "@react-router/serve": "8.5.3",
     "@rolldown/pluginutils": "1.1.1",
@@ -62,7 +62,6 @@
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
-    "playwright": "1.65.2",
     "postcss-custom-media-generator": "1.1.0",
     "postcss-preset-env": "11.6.3",
     "prettier": "3.10.2",
