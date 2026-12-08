@@ -1,0 +1,5 @@
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@netlify/vite-plugin-react-router@4.0.1'
+  - vite@8.4.2
