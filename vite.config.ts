@@ -6,7 +6,7 @@ import { defineConfig } from "vite";
 import devtoolsJson from "vite-plugin-devtools-json";
 import tsconfigPaths from "vite-tsconfig-paths";
 
-import { imageMetadata } from "./app/utilities/vite-plugin-image-metadata";
+import { imageMetadata } from "./app/utilities/vite-plugin-image-metadata.ts";
 
 export default defineConfig({
   plugins: [
@@ -15,6 +15,7 @@ export default defineConfig({
     mdx(),
     vanillaExtractPlugin(),
     reactRouter(),
+    // Kept over Vite's native resolve.tsconfigPaths, which doesn't resolve "~/" imports in .mdx files
     tsconfigPaths(),
     netlifyPlugin(),
   ],

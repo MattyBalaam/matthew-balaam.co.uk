@@ -5,6 +5,7 @@ import { Link } from "~/components/link/link";
 import { Maskable } from "~/components/maskable/maskable";
 import { Paragraphs } from "~/components/typography/typography";
 import type { Resume } from "~/schema";
+import { isMasked } from "~/utilities/mask";
 
 import { CvSection } from "./cv-section";
 
@@ -23,7 +24,7 @@ export function Contact({
 }: ContactProps) {
   const [searchParams] = useSearchParams();
 
-  const mask = searchParams.get("mask") === "true";
+  const mask = isMasked(searchParams);
 
   return (
     <CvSection tightBottom Component="header">

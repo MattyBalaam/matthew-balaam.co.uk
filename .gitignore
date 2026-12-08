@@ -22,7 +22,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .netlify
-public/Matthew-Balaam_Developer.pdf
 
 # Playwright
 node_modules/

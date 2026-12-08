@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useSearchParams } from "react-router";
 
 import { Maskable } from "~/components/maskable/maskable";
+import { isMasked } from "~/utilities/mask";
 
 type LinkProps = {
   className?: string;
@@ -27,7 +28,7 @@ export function Link({
 }: LinkProps) {
   const [searchParams] = useSearchParams();
 
-  const mask = maskable && searchParams.get("mask") === "true";
+  const mask = maskable && isMasked(searchParams);
 
   if (mask) return <Maskable>{children}</Maskable>;
 
